@@ -2,10 +2,10 @@
 Contributors: mitradranirban
 Donate link: https://paypal.me/dranirban
 Tags: fonts, font-tester, font-preview, typography-tools, static-fonts
-Requires at least: 5.0
-Tested up to: 6.8
+Requires at least: 6.2
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.10
+Stable tag: 1.1.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,7 +81,7 @@ Yes! The plugin automatically obfuscates font filenames by renaming them with ra
 
 = Can I use this plugin on multiple pages? =
 
-Absolutely! You can use the `[font_tester]` shortcode on any page, post, or widget area where shortcodes are supported.
+Absolutely! You can use the `[fotyte_font_tester]` shortcode on any page, post, or widget area where shortcodes are supported.
 
 = What happens to uploaded fonts when I deactivate the plugin? =
 
@@ -97,7 +97,7 @@ The plugin respects your WordPress and server upload limits. Most font files are
 
 = Does this work with variable fonts? =
 
-This version focuses on static fonts. Variable font support is available in our <a href="https://github.com/mitradranirban/variable-font-sampler">Variable Font sampler</a>.
+This version focuses on static fonts. Variable font support is available in our [Variable Font sampler](https://github.com/mitradranirban/variable-font-sampler).
 
 = Can I delete uploaded fonts? =
 
@@ -105,6 +105,66 @@ Yes! Each uploaded font can be deleted individually through the interface, which
 
 
 == Changelog ==
+= 1.1.13 =
+* **WordPress 7.2 Compatibility**
+  - Updated `Tested up to` to WordPress 7.2 and `Requires at least` to WordPress 6.2
+  - Replaced deprecated jQuery shorthand event methods (`.change()`, `.click()`, `$(document).ready()`) with `.on()` and `jQuery(function($))` for jQuery Migrate 3.6.0 / jQuery 4 readiness
+  - Added fallback asset enqueueing inside the shortcode handler for block themes and templates
+
+* **Plugin Check Compliance & Security**
+  - Fixed plugin header fields (`Plugin URI`, `License URI`, `Requires at least`, `Requires PHP`) and removed non-standard headers
+  - Replaced `wp_redirect()` with `wp_safe_redirect()`
+  - Replaced `file_get_contents()` with `WP_Filesystem::get_contents()` during font upload validation
+  - Replaced raw interpolated SQL and unprepared queries with `$wpdb->prepare()` using `%i` identifier placeholders
+  - Added missing `wp_unslash()` and `absint()` sanitization on `$_FILES` and `$_GET` inputs
+  - Replaced global `wp_cache_flush()` on deactivation with targeted cache group invalidation
+  - Deleted physical font files from uploads when deleting a font record
+  - Internationalized remaining admin menu and font weight labels, and moved inline JS confirmation to enqueued admin script
+  - Escaped sample preview text safely using `.text()` with `white-space: pre-wrap`
+
+= 1.1.12 =
+* **Security Enhancements**
+  - Added proper nonce verification for all form submissions and GET parameters
+  - Implemented comprehensive input validation and sanitization for file uploads
+  - Added isset() checks for all $_FILES array access to prevent undefined index errors
+  - Enhanced file validation with binary signature checking for font files
+
+* **WordPress Standards Compliance**
+  - Replaced direct filesystem operations with WP_Filesystem API methods
+  - Replaced move_uploaded_file() with WP_Filesystem::put_contents()
+  - Replaced unlink() with wp_delete_file() for file deletion
+  - Removed direct chmod() calls in favor of WP_Filesystem permissions
+  - Added translators comments for all internationalized strings with placeholders
+
+* **Database Improvements**
+  - Implemented proper database query caching with wp_cache_get/set
+  - Added phpcs:ignore comments for necessary direct database queries
+  - Enhanced error handling for database operations with automatic file cleanup
+
+* **File Upload Security**
+  - Added file size validation (10MB limit for font files)
+  - Implemented binary signature verification for TTF, OTF, WOFF, and WOFF2 files
+  - Enhanced filename sanitization and unique filename generation
+  - Added comprehensive error messages for various upload failure scenarios
+
+* **Performance Optimizations**
+  - Implemented font data caching with 1-hour expiration
+  - Added cache invalidation on font upload/delete operations
+  - Optimized database queries with proper prepared statements
+
+* **Bug Fixes**
+  - Fixed undefined array index warnings for $_FILES superglobal
+  - Resolved file permission issues with proper WordPress filesystem handling
+  - Fixed potential XSS vulnerabilities in admin interface
+  - Corrected improper sanitization of temporary file paths
+= 1.1.11 =
+* Implemented custom font upload handler bypassing WordPress MIME restrictions
+* Added binary file signature validation for TTF, OTF, WOFF, and WOFF2 formats
+* Enhanced security with multi-layer file validation (extension + signature + size)
+* Improved error handling with specific error messages and file cleanup
+* Added upload success notifications with font name display
+* Increased maximum upload size from 5MB to 10MB
+
 = 1.1.10  =
 **Security & Code Quality Release**
 * SECURITY FIX: Properly sanitized file upload inputs to prevent potential security vulnerabilities
@@ -207,11 +267,16 @@ Automatic page reload after font upload for immediate feedback
  
 == Technical Requirements ==
 
-* WordPress 5.0 or higher
+* WordPress 6.2 or higher
 * PHP 7.4 or higher
 * MySQL 5.6 or higher (for font metadata storage)
 * Modern browser with FontFace API support
 * Sufficient upload directory permissions
+
+== Upgrade Notice ==
+
+= 1.1.13 =
+Adds WordPress 7.2 compatibility, updates jQuery event bindings for jQuery Migrate 3.6.0 readiness, and resolves Plugin Check compliance issues. Minimum WordPress version is now 6.2.
 
 == Support ==
 
